@@ -10,6 +10,26 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    .wellness{background:#f1f5f0;color:#14221b;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,66px);border-radius:24px}
+    .wellness h2 em{display:block;color:#2d573f;font:italic 1em Georgia,serif}
+    .wellness-intro>p:not(.eyebrow){max-width:44ch}
+    .wellness-date{margin:22px 0}
+    .wellness-button{background:#254d38;color:white;text-align:center}
+    .wellness-progress{background:#254d38;color:#fff;border-radius:22px;padding:clamp(20px,4vw,36px);align-self:start;min-width:0}
+    .wellness h3{margin:0 0 12px;font:800 clamp(1.35rem,2.5vw,2rem) Manrope,sans-serif}
+    .wellness progress{display:block;width:100%;height:14px;accent-color:#cde4cf}
+    .wellness dl{display:grid;gap:12px;margin:20px 0 0}
+    .wellness dl>div{padding-top:10px;border-top:1px solid currentColor}
+    .wellness dt{font-size:.9rem}
+    .wellness dd{margin:3px 0 0;font-weight:800;font-size:1.15rem}
+    .wellness-note{font-size:.875rem;margin-bottom:0}
+    .wellness-details{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+    .wellness-details>div{background:#fff;border:1px solid #d4dfd6;border-radius:18px;padding:clamp(18px,3vw,30px)}
+    .wellness-details ul{padding-left:1.2em}
+    .campaign-archive>summary{max-width:var(--max);margin:auto;padding:20px 28px;cursor:pointer;font-weight:700}
+    @media(max-width:760px){.wellness,.wellness-details{grid-template-columns:1fr}}
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -94,7 +114,44 @@
       </div>
     </section>
 
-    <section class="campaign section" id="campana">
+    <section class="wellness section" id="campana" aria-labelledby="wellness-title">
+      <div class="wellness-intro">
+        <p class="eyebrow">Fundación Forma · Cali, Colombia</p>
+        <h2 id="wellness-title">Recibamos el año con <em>bienestar</em></h2>
+        <p>Este kit nació de lo que aprendimos al acompañar a personas que viven en la calle en Cali. Nuestra meta mínima es entregar 20 kits.</p>
+        <p class="wellness-date"><strong>Entrega de kits</strong> · <time datetime="2026-12-30T12:00:00-05:00">30 de diciembre de 2026, al mediodía</time></p>
+        <a class="button wellness-button" href="https://wa.me/573185162687?text=Hola%2C%20Fundaci%C3%B3n%20Forma.%20Quiero%20saber%20c%C3%B3mo%20apoyar%20la%20campa%C3%B1a%20de%20kits." target="_blank" rel="noopener noreferrer">Coordina tu donación por WhatsApp</a>
+      </div>
+      <div class="wellness-progress" aria-labelledby="wellness-progress-title">
+        <h3 id="wellness-progress-title">Así va la campaña</h3>
+        <p><strong>$0 recaudados</strong> de $2.800.000 COP</p>
+        <progress value="0" max="2800000" aria-label="Dinero recaudado para la meta mínima">0 %</progress>
+        <dl>
+          <div><dt>Maletas reunidas</dt><dd>0 de 20</dd></div>
+          <div><dt>Faltan para la entrega</dt><dd id="wellness-countdown">30 de diciembre, 12:00 m.</dd></div>
+        </dl>
+        <p class="wellness-note">Las donaciones en dinero y las maletas recibidas se registran por separado.</p>
+      </div>
+      <div class="wellness-details">
+        <div>
+          <h3>Qué incluye el kit</h3>
+          <ul><li>Maleta</li><li>Termo de agua</li><li>Cobija pequeña</li><li>Capa para lluvia</li><li>Gorra</li></ul>
+          <p>Quienes lo requieran recibirán también un kit de toallas higiénicas.</p>
+        </div>
+        <div>
+          <h3>Dona a tu manera</h3>
+          <dl>
+            <div><dt>Kit completo</dt><dd>$140.000</dd></div>
+            <div><dt>Medio kit</dt><dd>$70.000</dd></div>
+            <div><dt>Tu aporte</dt><dd>Cualquier monto o artículo</dd></div>
+          </dl>
+          <p>Escríbenos por WhatsApp si necesitas ayuda para donar o quieres solicitar un certificado de donación sin valor tributario.</p>
+        </div>
+      </div>
+    </section>
+    <details class="campaign-archive">
+      <summary>Campañas anteriores · Una identidad abre caminos</summary>
+    <section class="campaign section" id="campana-cedulas">
       <div class="campaign-intro reveal">
         <p class="eyebrow">Campaña ciudadana · Aporte compartido</p>
         <h2>Una identidad abre caminos.</h2>
@@ -149,6 +206,7 @@
         </div>
       </article>
     </section>
+    </details>
 
     <section class="join section" id="participa">
       <div class="join-copy reveal">
@@ -171,5 +229,24 @@
     <p class="copyright">© <span id="year"></span> Fundación Forma. Todos los derechos reservados.</p>
   </footer>
   <script src="script.js"></script>
+  <script>
+    (() => {
+      const countdown = document.querySelector('#wellness-countdown');
+      const delivery = Date.parse('2026-12-30T12:00:00-05:00');
+      function updateCountdown() {
+        const minutes = Math.ceil((delivery - Date.now()) / 60000);
+        if (minutes <= 0) {
+          countdown.previousElementSibling.textContent = 'Fecha programada';
+          countdown.textContent = '30 de diciembre · 12:00 m.';
+          return;
+        }
+        const days = Math.floor(minutes / 1440);
+        const hours = Math.floor((minutes % 1440) / 60);
+        countdown.textContent = days + ' d · ' + hours + ' h · ' + minutes % 60 + ' min';
+        setTimeout(updateCountdown, Math.min(minutes * 60000, 30000));
+      }
+      updateCountdown();
+    })();
+  </script>
 </body>
 </html>
