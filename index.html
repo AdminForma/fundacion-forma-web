@@ -29,6 +29,19 @@
     .wellness-details ul{padding-left:1.2em}
     .campaign-archive>summary{max-width:var(--max);margin:auto;padding:20px 28px;cursor:pointer;font-weight:700}
     @media(max-width:760px){.wellness,.wellness-details{grid-template-columns:1fr}}
+    .wellness{background:#f1f5f2;align-items:center}
+    .wellness h2{font-weight:500}
+    .wellness h2 em{font-size:1.15em}
+    .wellness-date{display:inline-block;background:#2d573f;color:#fff;border-radius:5px;padding:9px 14px}
+    .wellness-intro .wellness-button{display:table}
+    .wellness-progress{grid-column:1/-1}
+    .wellness-art{position:relative;margin:0;overflow:hidden;background:#edf2ed;border-radius:14px}
+    .wellness-art img{position:absolute;display:block;max-width:none;height:auto}
+    .wellness-art-hero{aspect-ratio:540/540}
+    .wellness-art-hero img{width:200%;left:-100%;top:0}
+    .wellness-art-kit{aspect-ratio:696/219}
+    .wellness-art-kit img{width:155.172414%;left:-27.586207%;top:-280.365297%}
+    .wellness-details ul{display:flex;flex-wrap:wrap;gap:4px 18px;padding-left:1.2em}
   </style>
 </head>
 <body>
@@ -122,6 +135,7 @@
         <p class="wellness-date"><strong>Entrega de kits</strong> · <time datetime="2026-12-30T12:00:00-05:00">30 de diciembre de 2026, al mediodía</time></p>
         <a class="button wellness-button" href="https://wa.me/573185162687?text=Hola%2C%20Fundaci%C3%B3n%20Forma.%20Quiero%20saber%20c%C3%B3mo%20apoyar%20la%20campa%C3%B1a%20de%20kits." target="_blank" rel="noopener noreferrer">Coordina tu donación por WhatsApp</a>
       </div>
+      <figure class="wellness-art wellness-art-hero"><img src="bienestar-flyer.png" width="1080" height="1350" alt="Persona de espaldas con una maleta, sobre una estrella verde" decoding="async"></figure>
       <div class="wellness-progress" aria-labelledby="wellness-progress-title">
         <h3 id="wellness-progress-title">Así va la campaña</h3>
         <p><strong>$0 recaudados</strong> de $2.800.000 COP</p>
@@ -135,6 +149,7 @@
       <div class="wellness-details">
         <div>
           <h3>Qué incluye el kit</h3>
+          <figure class="wellness-art wellness-art-kit"><img src="bienestar-flyer.png" width="1080" height="1350" alt="Maleta, termo de agua, cobija pequeña, capa para lluvia y gorra" decoding="async"></figure>
           <ul><li>Maleta</li><li>Termo de agua</li><li>Cobija pequeña</li><li>Capa para lluvia</li><li>Gorra</li></ul>
           <p>Quienes lo requieran recibirán también un kit de toallas higiénicas.</p>
         </div>
