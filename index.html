@@ -36,11 +36,9 @@
     .wellness-intro .wellness-button{display:table}
     .wellness-progress{grid-column:1/-1}
     .wellness-art{position:relative;margin:0;overflow:hidden;background:#edf2ed;border-radius:14px}
-    .wellness-art img{position:absolute;display:block;max-width:none;height:auto}
-    .wellness-art-hero{aspect-ratio:540/540}
-    .wellness-art-hero img{width:200%;left:-100%;top:0}
-    .wellness-art-kit{aspect-ratio:696/219}
-    .wellness-art-kit img{width:155.172414%;left:-27.586207%;top:-280.365297%}
+    .wellness-art img{display:block;width:100%;height:auto;object-fit:contain}
+    .wellness-art-hero{aspect-ratio:1/1}
+    .wellness-art-kit{aspect-ratio:558/220}
     .wellness-details ul{display:flex;flex-wrap:wrap;gap:4px 18px;padding-left:1.2em}
   </style>
 </head>
@@ -131,33 +129,34 @@
       <div class="wellness-intro">
         <p class="eyebrow">Fundación Forma · Cali, Colombia</p>
         <h2 id="wellness-title">Recibamos el año con <em>bienestar</em></h2>
-        <p>Este kit nació de lo que aprendimos al acompañar a personas que viven en la calle en Cali. Nuestra meta mínima es entregar 20 kits.</p>
+        <p>Una maleta para lo esencial nació de lo que aprendimos al acompañar a personas que viven en la calle en Cali. Nuestra meta mínima es entregar 20 kits de bienestar.</p>
         <p class="wellness-date"><strong>Entrega de kits</strong> · <time datetime="2026-12-30T12:00:00-05:00">30 de diciembre de 2026, al mediodía</time></p>
         <a class="button wellness-button" href="https://wa.me/573185162687?text=Hola%2C%20Fundaci%C3%B3n%20Forma.%20Quiero%20saber%20c%C3%B3mo%20apoyar%20la%20campa%C3%B1a%20de%20kits." target="_blank" rel="noopener noreferrer">Coordina tu donación por WhatsApp</a>
       </div>
-      <figure class="wellness-art wellness-art-hero"><img src="bienestar-flyer.png" width="1080" height="1350" alt="Persona de espaldas con una maleta, sobre una estrella verde" decoding="async"></figure>
+      <figure class="wellness-art wellness-art-hero"><img src="bienestar-flyer.png?v=20261222" width="540" height="540" alt="Persona de espaldas con una maleta, sobre una estrella verde" decoding="async"></figure>
       <div class="wellness-progress" aria-labelledby="wellness-progress-title">
         <h3 id="wellness-progress-title">Así va la campaña</h3>
-        <p><strong>$0 recaudados</strong> de $2.800.000 COP</p>
-        <progress value="0" max="2800000" aria-label="Dinero recaudado para la meta mínima">0 %</progress>
+        <p><strong>$100.000 recaudados</strong> de $2.000.000 COP · 5 %</p>
+        <progress value="100000" max="2000000" aria-label="Dinero recaudado para la meta mínima">5 %</progress>
         <dl>
-          <div><dt>Maletas reunidas</dt><dd>0 de 20</dd></div>
+          <div><dt>Kits financiados</dt><dd>1 de 20</dd></div>
+          <div><dt>Restan para la meta</dt><dd>19 kits · $1.900.000 COP</dd></div>
           <div><dt>Faltan para la entrega</dt><dd id="wellness-countdown">30 de diciembre, 12:00 m.</dd></div>
         </dl>
-        <p class="wellness-note">Las donaciones en dinero y las maletas recibidas se registran por separado.</p>
+        <p class="wellness-note">El avance corresponde a las donaciones recibidas; la entrega de los kits se realizará el 30 de diciembre.</p>
       </div>
       <div class="wellness-details">
         <div>
           <h3>Qué incluye el kit</h3>
-          <figure class="wellness-art wellness-art-kit"><img src="bienestar-flyer.png" width="1080" height="1350" alt="Maleta, termo de agua, cobija pequeña, capa para lluvia y gorra" decoding="async"></figure>
-          <ul><li>Maleta</li><li>Termo de agua</li><li>Cobija pequeña</li><li>Capa para lluvia</li><li>Gorra</li></ul>
+          <figure class="wellness-art wellness-art-kit"><img src="bienestar-kit.webp" width="558" height="220" alt="Maleta, termo de agua, cobija pequeña y capa para lluvia" decoding="async"></figure>
+          <ul><li>Maleta</li><li>Termo de agua</li><li>Cobija pequeña</li><li>Capa para lluvia</li></ul>
           <p>Quienes lo requieran recibirán también un kit de toallas higiénicas.</p>
         </div>
         <div>
           <h3>Dona a tu manera</h3>
           <dl>
-            <div><dt>Kit completo</dt><dd>$140.000</dd></div>
-            <div><dt>Medio kit</dt><dd>$70.000</dd></div>
+            <div><dt>Kit completo</dt><dd>$100.000</dd></div>
+            <div><dt>Medio kit</dt><dd>$50.000</dd></div>
             <div><dt>Tu aporte</dt><dd>Cualquier monto o artículo</dd></div>
           </dl>
           <p>Escríbenos por WhatsApp si necesitas ayuda para donar o quieres solicitar un certificado de donación sin valor tributario.</p>
