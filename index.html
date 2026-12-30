@@ -145,7 +145,7 @@
         <p class="eyebrow">Fundación Forma · Cali, Colombia</p>
         <h2 id="wellness-title">Recibamos el año con <em>bienestar</em></h2>
         <p>Una maleta para lo esencial nació de lo que aprendimos al acompañar a personas que viven en la calle en Cali. Nuestra meta mínima es entregar 20 kits de bienestar.</p>
-        <p class="wellness-date"><strong>Entrega de kits</strong> · <time datetime="2026-12-30T12:00:00-05:00">30 de diciembre de 2026, al mediodía</time></p>
+        <p class="wellness-date"><strong>Entrega de kits</strong> · <time datetime="2026-12-31">31 de diciembre de 2026, en la mañana</time> · Fundación Sergente, Cali</p>
         <a class="button wellness-button" href="https://wa.me/573185162687?text=Hola%2C%20Fundaci%C3%B3n%20Forma.%20Quiero%20saber%20c%C3%B3mo%20apoyar%20la%20campa%C3%B1a%20de%20kits." target="_blank" rel="noopener noreferrer">Coordina tu donación por WhatsApp</a>
       </div>
       <figure class="wellness-art wellness-art-hero"><img src="bienestar-flyer.png?v=20261222" width="540" height="540" alt="Persona de espaldas con una maleta, sobre una estrella verde" decoding="async"></figure>
@@ -156,9 +156,9 @@
         <dl>
           <div><dt>Kits financiados</dt><dd>20 de 20</dd></div>
           <div><dt>Restan para la meta</dt><dd>0 kits · $0 COP</dd></div>
-          <div><dt>Faltan para la entrega</dt><dd id="wellness-countdown">30 de diciembre, 12:00 m.</dd></div>
+          <div><dt>Falta para el día de entrega</dt><dd id="wellness-countdown">31 de diciembre, en la mañana</dd></div>
         </dl>
-        <p class="wellness-note">El avance corresponde a las donaciones recibidas; la entrega de los kits se realizará el 30 de diciembre.</p>
+        <p class="wellness-note">El avance corresponde a las donaciones recibidas; la entrega de los kits se realizará el 31 de diciembre en la mañana, en Fundación Sergente, Cali.</p>
       </div>
       <div class="wellness-details">
         <div>
@@ -268,12 +268,12 @@
   <script>
     (() => {
       const countdown = document.querySelector('#wellness-countdown');
-      const delivery = Date.parse('2026-12-30T12:00:00-05:00');
+      const delivery = Date.parse('2026-12-31T00:00:00-05:00');
       function updateCountdown() {
         const minutes = Math.ceil((delivery - Date.now()) / 60000);
         if (minutes <= 0) {
           countdown.previousElementSibling.textContent = 'Fecha programada';
-          countdown.textContent = '30 de diciembre · 12:00 m.';
+          countdown.textContent = '31 de diciembre · En la mañana';
           return;
         }
         const days = Math.floor(minutes / 1440);

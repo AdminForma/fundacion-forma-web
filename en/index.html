@@ -145,7 +145,7 @@
         <p class="eyebrow">Fundación Forma · Cali, Colombia</p>
         <h2 id="wellness-title">Let’s welcome the new year with <em>well-being</em></h2>
         <p>A Backpack for the Essentials grew out of what we learned while supporting people experiencing homelessness in Cali. Our goal is to deliver at least 20 well-being kits.</p>
-        <p class="wellness-date"><strong>Kit delivery</strong> · <time datetime="2026-12-30T12:00:00-05:00">December 30, 2026, at noon</time></p>
+        <p class="wellness-date"><strong>Kit delivery</strong> · <time datetime="2026-12-31">December 31, 2026, in the morning</time> · Fundación Sergente, Cali</p>
         <a class="button wellness-button" href="https://wa.me/573185162687?text=Hello%2C%20Fundaci%C3%B3n%20Forma.%20I%E2%80%99d%20like%20to%20know%20how%20to%20support%20the%20kit%20campaign." target="_blank" rel="noopener noreferrer">Arrange your donation via WhatsApp</a>
       </div>
       <figure class="wellness-art wellness-art-hero"><img src="/bienestar-flyer.png?v=20261222" width="540" height="540" alt="A person carrying a backpack, seen from behind against a green star" decoding="async"></figure>
@@ -156,9 +156,9 @@
         <dl>
           <div><dt>Kits funded</dt><dd id="wellness-funded">20 of 20</dd></div>
           <div><dt>Remaining to reach our goal</dt><dd id="wellness-remaining">0 kits · $0 COP</dd></div>
-          <div><dt>Time until delivery</dt><dd id="wellness-countdown">December 30, 12:00 p.m.</dd></div>
+          <div><dt>Time until delivery day</dt><dd id="wellness-countdown">December 31, in the morning</dd></div>
         </dl>
-        <p class="wellness-note">Progress reflects donations received; kits are scheduled for delivery on December 30.</p>
+        <p class="wellness-note">Progress reflects donations received; kits are scheduled for delivery on the morning of December 31 at Fundación Sergente, Cali.</p>
       </div>
       <div class="wellness-details">
         <div>
@@ -268,12 +268,12 @@
   <script>
     (() => {
       const countdown = document.querySelector('#wellness-countdown');
-      const delivery = Date.parse('2026-12-30T12:00:00-05:00');
+      const delivery = Date.parse('2026-12-31T00:00:00-05:00');
       function updateCountdown() {
         const minutes = Math.ceil((delivery - Date.now()) / 60000);
         if (minutes <= 0) {
           countdown.previousElementSibling.textContent = 'Scheduled date';
-          countdown.textContent = 'December 30 · 12:00 p.m.';
+          countdown.textContent = 'December 31 · Morning';
           return;
         }
         const days = Math.floor(minutes / 1440);
